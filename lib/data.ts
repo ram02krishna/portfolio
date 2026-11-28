@@ -80,27 +80,6 @@ export const projects: Project[] = [
     github: "https://github.com/ram02krishna/quick-connect",
   },
   {
-    file: "sonara-music.tsx",
-    title: "Sonara — Full-Stack Music Streaming Platform",
-    bullets: [
-      "Built a music streaming platform inspired by Spotify and Apple Music, with a responsive Next.js frontend and a Go backend using the Chi router, with its own accounts, library and listening history.",
-      "Designed a full player experience with a drag-and-drop queue, synced lyrics, full-screen view with album-colour theming, sleep timer, and keyboard shortcuts with a command palette.",
-      "Used the Spotify catalogue and iTunes previews for discovery, so listeners can search and play 30-second previews without linking any external streaming account.",
-      "Built a home feed personalised from each listener's history and chosen languages, genres and artists, along with playlists, liked songs, followed artists and real listening stats.",
-      "Deployed the web app on Vercel and ran the Go API, PostgreSQL and Redis in Docker on AWS EC2 behind Nginx, with CI/CD that deploys automatically on every push.",
-    ],
-    tech: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Go", "PostgreSQL", "Prisma ORM", "Redis", "Zustand", "TanStack Query", "Docker", "AWS EC2", "Nginx"],
-    metricsCmd: "feature_highlights.json",
-    metrics: [
-      ["Go + Next.js", "monorepo_full_stack"],
-      ["Spotify + iTunes", "catalogue_&_30s_previews"],
-      ["CI/CD → EC2", "docker_hub_auto_deploy"],
-    ],
-    flow: ["Next.js UI", "/api/v1 Proxy", "Go (chi) API", "PostgreSQL / Redis Cache", "Spotify · iTunes · LRCLIB"],
-    live: "https://sonara-ram02krishna.vercel.app/",
-    github: "https://github.com/ram02krishna/sonara",
-  },
-  {
     file: "moneymint-tracker.js",
     title: "MoneyMint — Full-Stack Expense Tracker with Splits",
     bullets: [
