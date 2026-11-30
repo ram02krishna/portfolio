@@ -64,7 +64,7 @@ export const projects: Project[] = [
   },
   {
     file: "quickconnect-realtime.ts",
-    title: "QuickConnect — Real-Time Chat & WebRTC Video Platform",
+    title: "QuickConnect — Real-Time Voice, Video & Messaging Platform",
     bullets: [
       "Built a real-time chat app with 1-on-1 and group conversations, delivery and read receipts, typing indicators, and a virtualized message list that stays smooth with thousands of messages.",
       "Added WebRTC audio and video calling with my own Socket.io signaling, ICE/STUN negotiation, screen sharing, and a floating Picture-in-Picture window so calls continue while browsing chats.",
