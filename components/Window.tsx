@@ -5,7 +5,7 @@ export default function Window({ title, right, children, className = "", noHover
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-line bg-card shadow-[0_18px_45px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.04)] transition-all duration-200 ${
+      className={`flex flex-col overflow-hidden rounded-xl border border-line bg-card shadow-[0_18px_45px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.04)] transition-all duration-200 ${
         noHoverGlow ? "" : "hover:border-emerald/40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_24px_-6px_rgba(16,185,129,0.3)]"
       } ${className}`}
     >
@@ -27,7 +27,7 @@ export default function Window({ title, right, children, className = "", noHover
           {right}
         </div>
       </div>
-      <div className="p-4 sm:p-5">{children}</div>
+      <div className="flex-1 p-4 sm:p-5">{children}</div>
     </div>
   );
 }

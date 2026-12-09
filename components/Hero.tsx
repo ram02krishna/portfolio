@@ -2,6 +2,7 @@ import { Code2, Trophy } from "lucide-react";
 import { Github, Linkedin } from "./icons/BrandIcons";
 import Window from "./Window";
 import TypewriterText from "./TypewriterText";
+import LastLogin from "./LastLogin";
 import { links } from "@/lib/data";
 
 const Prompt = ({ cmd }: { cmd: string }) => (
@@ -16,28 +17,27 @@ export default function Hero() {
     <section id="top">
       <Window title="ramkrishna — ~/portfolio — zsh — 80×24">
         <div className="space-y-5">
-          <p className="cmt">Last login: Wed Oct 28 2026 on ttys001</p>
+          <LastLogin />
           <div><Prompt cmd="whoami" /><p className="mt-1 font-mono text-sm text-ink"><span className="text-emerald">→</span> Backend · DevOps · Full-Stack Software Engineer | CSE @ IIIT Nagpur</p></div>
           <div>
             <Prompt cmd="cat welcome.txt" />
-            <h1 className="mt-2 min-h-[3.5rem] bg-gradient-to-r from-emerald to-cyan bg-clip-text text-2xl font-extrabold leading-tight text-transparent sm:min-h-[2.75rem] sm:text-3xl md:min-h-[3.75rem] md:text-5xl">
-              <TypewriterText text="Hey, welcome to my portfolio! I'm Ram Krishna." speed={35} delay={200} />
+            <h1 className="mt-2 min-h-[5rem] bg-gradient-to-r from-emerald to-cyan bg-clip-text text-2xl font-extrabold leading-tight text-transparent sm:min-h-[4.75rem] sm:text-3xl md:min-h-[7.5rem] md:text-5xl">
+              <TypewriterText
+                text={"Hi, I'm Ram Krishna.\nEngineering fast, resilient systems."}
+                speed={35}
+                delay={200}
+                className="whitespace-pre-line"
+              />
             </h1>
-          </div>
-          <div>
-            <Prompt cmd="cat about.txt" />
-            <div className="cmt mt-1 space-y-1">
-              <p>{"// Computer Science student at IIIT Nagpur building backend systems that hold up under real traffic."}</p>
-              <p>{"// Made slow API endpoints 20% faster and managed AWS EC2/Docker deployments during my SDE internship."}</p>
-              <p>{"// Engineered a ticketing engine with zero double-bookings under 1,000 concurrent requests & a WebRTC chat platform."}</p>
-              <p>{"// Shipped a Splitwise-style expense tracker with exact-cent splits, serving a web app and an Android app from one API."}</p>
-            </div>
+            <p className="cmt mt-2">
+              {"// Building concurrency-safe backends, real-time apps, and AWS cloud infrastructure."}
+            </p>
           </div>
           <div>
             <Prompt cmd="./explore" />
             <div className="mt-3 flex flex-wrap gap-2.5 font-mono text-xs sm:text-sm">
               <a href="#projects" className="rounded bg-emerald px-3.5 py-2 font-semibold text-bg transition hover:brightness-110 sm:px-4">[view_projects]</a>
-              <a href={links.resume} download className="rounded border border-cyan px-3.5 py-2 text-cyan transition hover:bg-cyan/10 sm:px-4">[download_resume]</a>
+              <a href={links.resume} target="_blank" rel="noopener noreferrer" className="rounded border border-cyan px-3.5 py-2 text-cyan transition hover:bg-cyan/10 sm:px-4">[view_resume]</a>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <a className="pill inline-flex items-center gap-1.5 transition-colors hover:border-cyan/50 hover:bg-cyan/5" href={links.github} target="_blank" rel="noopener noreferrer"><Github size={12} />github.com/ram02krishna</a>

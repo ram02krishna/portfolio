@@ -2,6 +2,44 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { links } from "@/lib/data";
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX = 5;
+const rateLimitStore = new Map<string, number[]>();
+
+function getClientIp(req: Request): string {
+  const forwardedFor = req.headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0].trim();
+  }
+  return req.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const recent = (rateLimitStore.get(ip) ?? []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+
+  if (recent.length >= RATE_LIMIT_MAX) {
+    const oldest = recent[0];
+    const retryAfterSec = Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - oldest)) / 1000));
+    rateLimitStore.set(ip, recent);
+    return { allowed: false, retryAfterSec };
+  }
+
+  recent.push(now);
+  rateLimitStore.set(ip, recent);
+
+  // Prune stale keys periodically to bound memory in long-running instances
+  if (rateLimitStore.size > 500) {
+    for (const [key, timestamps] of rateLimitStore.entries()) {
+      if (timestamps.every((ts) => now - ts >= RATE_LIMIT_WINDOW_MS)) {
+        rateLimitStore.delete(key);
+      }
+    }
+  }
+
+  return { allowed: true, retryAfterSec: 0 };
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, "&amp;")
@@ -14,6 +52,20 @@ function escapeHtml(str: string): string {
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const { allowed, retryAfterSec } = checkRateLimit(ip);
+  if (!allowed) {
+    return NextResponse.json(
+      {
+        error: `Too many requests. Please wait ${retryAfterSec}s before sending another message.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(retryAfterSec) },
+      }
+    );
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -67,10 +119,10 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const toEmail = process.env.CONTACT_TO_EMAIL || "krishnarammhd@gmail.com";
+    const toEmail = process.env.CONTACT_TO_EMAIL || links.email;
     const fromEmail =
       process.env.CONTACT_FROM_EMAIL ||
-      "ramkrishna-portfolio <portfolio@ram02krishna.me>";
+      `ramkrishna-portfolio <portfolio@${links.web}>`;
 
     const now = new Date();
     const istDate = new Intl.DateTimeFormat("en-GB", {
@@ -88,7 +140,7 @@ export async function POST(req: Request) {
       hour12: true,
     }).format(now);
     const timestamp = `${istDate} • ${istTime} IST`;
-    const txId = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const txId = crypto.randomUUID().slice(0, 4).toUpperCase();
 
     const subjectLine = `Portfolio: Message from ${name} [#${txId}]`;
 
@@ -263,7 +315,7 @@ ${escapeHtml(message)}
                       <span style="color: #10b981;">✓</span> process exited with status 0 (tx: #${txId})
                     </td>
                     <td align="right" style="padding: 3px 0;">
-                      <a href="https://ram02krishna.me" style="color: #98989d; text-decoration: none;">ram02krishna.me</a>
+                      <a href="https://${links.web}" style="color: #98989d; text-decoration: none;">${links.web}</a>
                     </td>
                   </tr>
                 </table>

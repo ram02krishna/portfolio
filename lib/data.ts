@@ -7,7 +7,7 @@ export const links = {
   twitter: "https://x.com/krishnarammhd",
   leetcode: "https://leetcode.com/u/ram_02_Krishna/",
   codeforces: "https://codeforces.com/profile/krishnarammhd",
-  resume: "/resume.pdf",
+  resume: "https://drive.google.com/file/d/1BjscPiCDd_bZoWUVU4dT6jjr9Ftu5VP0/view?usp=sharing",
 };
 
 export const stats = [
@@ -19,7 +19,7 @@ export const principles = [
   ["Concurrency-Safe Architecture", "Atomic SQL updates, Prisma transaction locks, sorted lock ordering, and idempotent checkout to eliminate race conditions, deadlocks and duplicate orders."],
   ["Low-Latency Real-Time Systems", "Sub-100ms signaling and live state synchronization across clients using Socket.io rooms, Redis presence, and WebRTC."],
   ["Database & Query Optimization", "Profiling slow endpoints, restructuring SQL queries, and leveraging Redis/BullMQ for background job queues."],
-  ["Production-First DevOps", "Deploying behind Nginx reverse proxies with PM2 supervision, Docker containers, AWS EC2, and GitHub Actions CI/CD."],
+  ["Production-First DevOps", "Deploying Dockerized services on AWS (EC2, ELB, CloudFront, IAM) behind Nginx and PM2 with automated GitHub Actions CI/CD."],
 ];
 
 export const internship = {
@@ -47,6 +47,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     file: "seatlock.ts",
+    badge: "Flagship · Concurrency",
     title: "SeatLock — Concurrency-Safe Ticketing Platform",
     bullets: [
       "Built an event and cinema ticketing platform with an interactive, zoomable SVG seat map, designed to stay correct even when thousands of people go after the same seats at once.",
@@ -64,6 +65,7 @@ export const projects: Project[] = [
   },
   {
     file: "quickconnect-realtime.ts",
+    badge: "Flagship · Real-Time",
     title: "QuickConnect — Real-Time Voice, Video & Messaging Platform",
     bullets: [
       "Built a real-time chat app with 1-on-1 and group conversations, delivery and read receipts, typing indicators, and a virtualized message list that stays smooth with thousands of messages.",
@@ -138,7 +140,7 @@ export const skills: { title: string; items: string[] }[] = [
   },
   {
     title: "Cloud & DevOps",
-    items: ["AWS EC2", "Docker", "Nginx Reverse Proxy", "PM2", "GitHub Actions CI/CD", "New Relic"],
+    items: ["AWS (EC2, ELB, CloudFront, IAM)", "Docker", "Nginx Reverse Proxy", "PM2", "GitHub Actions CI/CD", "New Relic"],
   },
   {
     title: "Core CS & Developer Tools",

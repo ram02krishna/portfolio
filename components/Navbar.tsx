@@ -1,12 +1,39 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Terminal, Menu, X } from "lucide-react";
 
 const nav = ["about_me", "experience", "projects", "skills", "achievements"];
+const trackedSections = [...nav, "contact"];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActive(null);
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        setActive("contact");
+        return;
+      }
+      let current: string | null = null;
+      for (const id of trackedSections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) {
+          current = id;
+        }
+      }
+      setActive(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    return () => window.removeEventListener("scroll", updateActive);
+  }, []);
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur">
@@ -20,9 +47,29 @@ export default function Navbar() {
         </Link>
         <ul className="hidden items-center gap-5 md:flex">
           {nav.map((n) => (
-            <li key={n}><a href={`#${n}`} className="text-muted transition-colors hover:text-emerald">~/{n}</a></li>
+            <li key={n}>
+              <a
+                href={`#${n}`}
+                aria-current={active === n ? "location" : undefined}
+                className={`transition-colors hover:text-emerald ${
+                  active === n ? "text-emerald" : "text-muted"
+                }`}
+              >
+                ~/{n}
+              </a>
+            </li>
           ))}
-          <li><a href="#contact" className="rounded border border-emerald px-3 py-1 text-emerald transition-colors hover:bg-emerald hover:text-bg">./contact</a></li>
+          <li>
+            <a
+              href="#contact"
+              aria-current={active === "contact" ? "location" : undefined}
+              className={`rounded border border-emerald px-3 py-1 transition-colors hover:bg-emerald hover:text-bg ${
+                active === "contact" ? "bg-emerald text-bg" : "text-emerald"
+              }`}
+            >
+              ./contact
+            </a>
+          </li>
         </ul>
         <div className="flex items-center gap-2 md:hidden">
           <a href="#contact" onClick={() => setIsOpen(false)} className="rounded border border-emerald px-2.5 py-1 text-xs text-emerald">./contact</a>
@@ -45,7 +92,10 @@ export default function Navbar() {
                 <a
                   href={`#${n}`}
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 rounded px-2 py-1.5 text-ink transition-colors hover:bg-card hover:text-emerald"
+                  aria-current={active === n ? "location" : undefined}
+                  className={`flex items-center gap-2 rounded px-2 py-1.5 transition-colors hover:bg-card hover:text-emerald ${
+                    active === n ? "bg-card text-emerald" : "text-ink"
+                  }`}
                 >
                   <span className="text-emerald">▸</span>
                   <span>~/{n}</span>
@@ -56,7 +106,10 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 rounded border border-emerald/40 bg-emerald/10 px-2 py-1.5 text-emerald"
+                aria-current={active === "contact" ? "location" : undefined}
+                className={`flex items-center gap-2 rounded border border-emerald/40 px-2 py-1.5 ${
+                  active === "contact" ? "bg-emerald text-bg" : "bg-emerald/10 text-emerald"
+                }`}
               >
                 <span>$</span>
                 <span>./contact</span>

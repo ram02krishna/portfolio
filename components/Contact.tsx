@@ -1,13 +1,14 @@
 "use client";
 import { useState, FormEvent } from "react";
+import { Check, Copy } from "lucide-react";
 import Window from "./Window";
 import SectionHeader from "./SectionHeader";
 import ScrollReveal from "./ScrollReveal";
 import { links } from "@/lib/data";
 
-const rows: { label: string; text: string; href?: string }[] = [
-  { label: "email", text: links.email, href: `mailto:${links.email}` },
-  { label: "phone", text: links.phone, href: `tel:${links.phone}` },
+const rows: { label: string; text: string; href?: string; copyValue?: string }[] = [
+  { label: "email", text: links.email, href: `mailto:${links.email}`, copyValue: links.email },
+  { label: "phone", text: links.phone, href: `tel:${links.phone}`, copyValue: links.phone },
   { label: "location", text: "Gwalior, MP / Nagpur, MH, India" },
   { label: "github", text: "github.com/ram02krishna", href: links.github },
   { label: "linkedin", text: "linkedin.com/in/ram-krishna-419528287", href: links.linkedin },
@@ -19,6 +20,19 @@ const rows: { label: string; text: string; href?: string }[] = [
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
+
+  async function handleCopy(label: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedLabel(label);
+      setTimeout(() => {
+        setCopiedLabel((prev) => (prev === label ? null : prev));
+      }, 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -64,7 +78,7 @@ export default function Contact() {
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <ul className="space-y-2 rounded-lg border border-line bg-bg p-4 sm:p-5 font-mono text-xs sm:text-sm">
             {rows.map((row) => (
-              <li key={row.label} className="flex flex-wrap gap-x-2">
+              <li key={row.label} className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-emerald">{row.label}:</span>
                 {row.href ? (
                   <a
@@ -77,6 +91,24 @@ export default function Contact() {
                   </a>
                 ) : (
                   <span className="break-all text-ink">{row.text}</span>
+                )}
+                {row.copyValue && (
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(row.label, row.copyValue!)}
+                    aria-label={`Copy ${row.label}`}
+                    title={`Copy ${row.label}`}
+                    className="inline-flex items-center gap-1 rounded border border-line bg-card/70 px-1.5 py-0.5 text-[11px] text-muted transition-colors hover:border-emerald/50 hover:text-emerald"
+                  >
+                    {copiedLabel === row.label ? (
+                      <>
+                        <Check size={11} className="text-emerald" />
+                        <span className="text-emerald">copied</span>
+                      </>
+                    ) : (
+                      <Copy size={11} />
+                    )}
+                  </button>
                 )}
               </li>
             ))}

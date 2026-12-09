@@ -1,6 +1,33 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { links } from "@/lib/data";
 import "./globals.css";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ram Krishna",
+  url: `https://${links.web}`,
+  email: `mailto:${links.email}`,
+  jobTitle: "Backend · DevOps · Full-Stack Software Engineer",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Indian Institute of Information Technology, Nagpur",
+  },
+  sameAs: [links.github, links.linkedin, links.twitter, links.leetcode, links.codeforces],
+  knowsAbout: [
+    "Node.js",
+    "Express.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Redis",
+    "BullMQ",
+    "Docker",
+    "AWS",
+    "WebRTC",
+    "Next.js",
+  ],
+};
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -27,6 +54,9 @@ export const metadata: Metadata = {
     "Full-Stack Developer",
     "IIIT Nagpur",
     "Distributed Systems",
+    "Node.js",
+    "Express.js",
+    "AWS",
     "PostgreSQL",
     "Redis",
     "Docker",
@@ -81,6 +111,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="bg-bg text-ink antialiased selection:bg-emerald/20 selection:text-emerald">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>

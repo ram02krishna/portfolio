@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { FileText } from "lucide-react";
 import Window from "./Window";
 import SectionHeader from "./SectionHeader";
 import ScrollReveal from "./ScrollReveal";
@@ -30,8 +30,8 @@ export default function Skills() {
       <ScrollReveal delay={150}>
         <Window title="download_resume.sh" className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="cmt">{"// Complete overview of backend internships, concurrency benchmarks, and academic credentials"}</p>
-            <a href={links.resume} download className="inline-flex items-center gap-2 rounded bg-emerald px-4 py-2 font-mono text-sm font-semibold text-bg hover:brightness-110"><Download size={14} />./download_pdf</a>
+            <p className="cmt">{"// Complete overview of backend internship, concurrency benchmarks, and academic credentials"}</p>
+            <a href={links.resume} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-emerald px-4 py-2 font-mono text-sm font-semibold text-bg hover:brightness-110"><FileText size={14} />./view_resume</a>
           </div>
         </Window>
       </ScrollReveal>
