@@ -54,7 +54,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="mt-6 flex flex-col gap-2 border-t border-line pt-3 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <span className="flex items-center gap-2"><span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald" />online · open to Backend, DevOps &amp; Full-Stack SDE roles</span>
+          <span>open to Backend, DevOps &amp; Full-Stack SDE roles</span>
           <span className="truncate">zsh · 120x40 | Gwalior / Nagpur, IN</span>
         </div>
       </Window>

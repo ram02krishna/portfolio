@@ -47,7 +47,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     file: "seatlock.ts",
-    badge: "Flagship · Concurrency",
     title: "SeatLock — Concurrency-Safe Ticketing Platform",
     bullets: [
       "Built an event and cinema ticketing platform with an interactive, zoomable SVG seat map, designed to stay correct even when thousands of people go after the same seats at once.",
@@ -65,7 +64,6 @@ export const projects: Project[] = [
   },
   {
     file: "quickconnect-realtime.ts",
-    badge: "Flagship · Real-Time",
     title: "QuickConnect — Real-Time Voice, Video & Messaging Platform",
     bullets: [
       "Built a real-time chat app with 1-on-1 and group conversations, delivery and read receipts, typing indicators, and a virtualized message list that stays smooth with thousands of messages.",

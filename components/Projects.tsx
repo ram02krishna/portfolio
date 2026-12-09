@@ -8,14 +8,7 @@ import { projects, Project } from "@/lib/data";
 function Left({ p }: { p: Project }) {
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2.5">
-        <h3 className="text-lg font-semibold">{p.title}</h3>
-        {p.badge && (
-          <span className="rounded-full border border-emerald/40 bg-emerald/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald">
-            {p.badge}
-          </span>
-        )}
-      </div>
+      <h3 className="text-lg font-semibold">{p.title}</h3>
       <ul className="mt-3 space-y-2 text-sm text-ink/90">
         {p.bullets.map((b) => (<li key={b} className="flex gap-2"><span className="font-mono text-emerald">$</span><span>{b}</span></li>))}
       </ul>
