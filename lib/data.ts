@@ -26,10 +26,10 @@ export const internship = {
   role: "Software Development Engineer (SDE) Intern – Backend @ Simphy Softwares Pvt. Ltd.",
   when: "Jun 2026 — Aug 2026 | Remote",
   logs: [
-    "Worked on the backend of Simphy's software, contributing to the server-side codebase as part of the engineering team.",
-    "Wrote and shipped backend code in Node.js and Express.js, building RESTful APIs with core business logic, request validation, and secure client-server communication.",
-    "Cut API response times by 20% on heavy endpoints by profiling database bottlenecks and rewriting slow SQL queries.",
-    "Containerized backend services with Docker and deployed them on AWS EC2 behind an Nginx reverse proxy with PM2 process supervision, automating build and release with GitHub Actions CI/CD pipelines.",
+    "Migrated Simphy's desktop-only physics simulations to the web by building Node.js and Express.js RESTful APIs with strict request validation, enabling users to launch simulations directly in the browser.",
+    "Developed core features for Simphy's admin dashboard to streamline management of users, simulations, content, licenses, and usage statistics.",
+    "Reduced API response latency by 20% on heavy endpoints by profiling bottlenecks and refactoring slow SQL queries.",
+    "Deployed Dockerized backend services to AWS—combining EC2 hosting, Elastic Load Balancing, CloudFront CDN, and IAM access control—behind an Nginx reverse proxy with PM2 supervision and GitHub Actions CI/CD.",
   ],
 };
 
