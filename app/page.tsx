@@ -6,6 +6,7 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
+import FooterHealth from "@/components/FooterHealth";
 
 export default function Home() {
   return (
@@ -39,6 +40,7 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
+              <FooterHealth />
               <a
                 href="#top"
                 className="inline-flex items-center gap-1 rounded border border-line bg-bg px-2.5 py-1 text-[11px] text-cyan transition-colors hover:border-emerald/50 hover:text-emerald"
