@@ -7,7 +7,7 @@ export const links = {
   twitter: "https://x.com/krishnarammhd",
   leetcode: "https://leetcode.com/u/ram_02_Krishna/",
   codeforces: "https://codeforces.com/profile/krishnarammhd",
-  resume: "https://drive.google.com/file/d/1BjscPiCDd_bZoWUVU4dT6jjr9Ftu5VP0/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1bUHuzWN2gOPWTkBmnCLsIL6Wg1jrH_A-/view?usp=sharing",
 };
 
 export const stats = [
